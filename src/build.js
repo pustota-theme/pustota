@@ -15,7 +15,6 @@ const THEMES_DIR = path.join(ROOT, "themes");
 const PALETTES = [
   loadPalette("src/palettes/dark.json"),
   loadPalette("src/palettes/light.json"),
-  loadPalette("src/palettes/contrast.json"),
 ];
 
 function loadPalette(palettePath) {

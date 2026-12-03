@@ -15,9 +15,6 @@ const pkg = require(path.join(ROOT, "package.json"));
 // Minimal contrast of syntax colors against the editor background:
 // WCAG AA for large text by default, WCAG AAA for the contrast theme.
 const MIN_CONTRAST = 3;
-const MIN_CONTRAST_BY_THEME = {
-  "pustota-contrast-color-theme.json": 7,
-};
 
 const COLOR = /^#(?:[0-9a-f]{6}|[0-9a-f]{8})$/i;
 const FONT_STYLES = new Set(["italic", "bold", "underline", "strikethrough"]);
@@ -64,7 +61,6 @@ function lintTheme(file) {
   const where = relative(file);
   const theme = readTheme(file);
   const background = theme.colors["editor.background"];
-  const minContrast = MIN_CONTRAST_BY_THEME[path.basename(file)] || MIN_CONTRAST;
 
   for (const [name, value] of Object.entries(theme.colors)) {
     lintColor(`${where} colors.${name}`, value);
@@ -89,10 +85,10 @@ function lintTheme(file) {
     const { foreground, background: ruleBackground, fontStyle } = rule.settings;
     if (foreground !== undefined && lintColor(`${ruleWhere}.foreground`, foreground)) {
       const ratio = contrast(foreground, background);
-      if (ratio < minContrast) {
+      if (ratio < MIN_CONTRAST) {
         fail(
           `${ruleWhere}.foreground`,
-          `${foreground} has contrast ${ratio.toFixed(2)} against ${background}, expected at least ${minContrast}`,
+          `${foreground} has contrast ${ratio.toFixed(2)} against ${background}, expected at least ${MIN_CONTRAST}`,
         );
       }
     }
