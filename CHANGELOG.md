@@ -4,6 +4,11 @@ All notable changes to the "pustota" extension will be documented in this file.
 
 Check [Keep a Changelog](http://keepachangelog.com/) for recommendations on how to structure this file.
 
+## 0.37.0
+
+- Removed contrast theme
+- Fixed `'str | None'` code highlight in Python
+
 ## 0.36.0 aka The First Public Release
 
 - Added Lua support
