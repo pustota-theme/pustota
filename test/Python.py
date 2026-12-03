@@ -41,7 +41,7 @@ class FrozenList(object):
         self.l = tuple(l)
         x = None
 
-    def raw_input(self) -> Literal[None]:
+    def raw_input(self, param: 'int | str | Literal[True] | None') -> Literal[None]:
         class B:
             print('abc')
 
