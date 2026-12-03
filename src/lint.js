@@ -61,7 +61,6 @@ function lintTheme(file) {
   const where = relative(file);
   const theme = readTheme(file);
   const background = theme.colors["editor.background"];
-  const minContrast = MIN_CONTRAST;
 
   for (const [name, value] of Object.entries(theme.colors)) {
     lintColor(`${where} colors.${name}`, value);
@@ -86,10 +85,10 @@ function lintTheme(file) {
     const { foreground, background: ruleBackground, fontStyle } = rule.settings;
     if (foreground !== undefined && lintColor(`${ruleWhere}.foreground`, foreground)) {
       const ratio = contrast(foreground, background);
-      if (ratio < minContrast) {
+      if (ratio < MIN_CONTRAST) {
         fail(
           `${ruleWhere}.foreground`,
-          `${foreground} has contrast ${ratio.toFixed(2)} against ${background}, expected at least ${minContrast}`,
+          `${foreground} has contrast ${ratio.toFixed(2)} against ${background}, expected at least ${MIN_CONTRAST}`,
         );
       }
     }
