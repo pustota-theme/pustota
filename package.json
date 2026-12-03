@@ -19,6 +19,11 @@
     "Themes"
   ],
   "contributes": {
+    "configurationDefaults": {
+      "[python]": {
+        "editor.semanticHighlighting.enabled": false
+      }
+    },
     "themes": [
       {
         "label": "pustota",
