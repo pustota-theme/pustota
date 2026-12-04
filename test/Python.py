@@ -68,6 +68,9 @@ class FrozenList(object):
     def some(cls) -> None:
         ...
 
+class GeneratorExit(BaseException):
+    """Request that a generator exit."""
+
 def obj_hash_bool(b):
     print((x := 1))
     match x:

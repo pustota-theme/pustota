@@ -8,6 +8,7 @@ Check [Keep a Changelog](http://keepachangelog.com/) for recommendations on how 
 
 - Removed contrast theme
 - Fixed `'str | None'` code highlight in Python
+- Fixed exception classes definition highlight in Python
 
 ## 0.36.0 aka The First Public Release
 
