@@ -556,6 +556,8 @@ function tokenColors(c) {
         'source.tsx meta.interface entity.name.type.interface',
         'entity.name.type.enum.ts',
         'entity.name.type.enum.tsx',
+        // Python:
+        'meta.class.python support.type', // exceptions
         // PHP:
         'source.php meta.interface entity.name.type.interface',
         'entity.name.type.enum.php',
@@ -612,6 +614,7 @@ function tokenColors(c) {
         // Python:
         'meta.function meta.function.parameters support.function.builtin.python',
         'keyword.illegal.name.python',
+        'meta.class.python meta.class.inheritance support.type',
         // C:
         'meta.body meta.function.definition.parameters entity.name.function.c',
         // C#:
